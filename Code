@@ -1,0 +1,221 @@
+/* This is an audio-player program of TM4C123 Tiva C Launchpad */
+/* Generates notes using PWM at different frequencies */
+#include "TM4C123.h"   // Device header file for Tiva Series Microcontroller
+
+void play_note(int frequency, int duration);
+void configure_ports(void);
+void Delay_ms(int time_ms);
+#define C 131
+#define D 147
+#define E 165
+#define F 175
+#define G 196
+#define A 220
+#define B 247
+
+#define highC 262
+#define highD 294
+#define highE 330
+#define highF 349
+#define highG 392
+#define highA 440
+#define highB 494
+
+int main(void) {
+//		const int total_notes = 6;
+	
+		//int frequencies[total_notes] = {175, 220, 247, 175, 220, 247};
+		//int durations[total_notes] = {500, 500, 500, 500, 500, 500};
+    //int length = sizeof(frequencies) / sizeof(frequencies[0]);
+
+		configure_ports();
+   // for (int i = 0; i < length; i++) {
+   //     play_note(frequencies[i], durations[i]);
+   // }
+		
+		play_note(175, 250); //F
+		play_note(220, 250); //A
+		play_note(247, 300); //B
+	  play_note(175, 250); //F
+		play_note(220, 250); //A
+		play_note(247, 300); //B
+	  play_note(175, 250); //F
+		play_note(220, 250); //A
+		play_note(247, 300); //B
+		
+		
+	  play_note(330, 250); //E (high)
+		play_note(294, 300); //D (high)
+		play_note(247, 250); //B
+		play_note(262, 250); //C (high)
+		play_note(247, 250); //B
+		play_note(196, 250); //G
+		play_note(330, 250); //E (high)
+		
+		play_note(0, 30); //rest
+		
+		play_note(294, 250); //D (high)
+		play_note(330, 250); //E
+		play_note(196, 250); //G
+		play_note(330, 750); //E
+		play_note(175, 250); //F
+		play_note(220, 250); //A
+		play_note(247, 250); //B
+	  play_note(175, 250); //F
+		play_note(220, 250); //A
+		play_note(247, 250); //B
+	  play_note(175, 250); //F
+		play_note(220, 250); //A
+		play_note(247, 250); //B
+	  play_note(330, 250); //E (high)
+		play_note(294, 250); //D (high)
+		play_note(247, 250); //B
+		play_note(262, 250); //C (high)
+		
+		//--------------------------------------------------
+		
+		play_note(330, 250);//E
+		play_note(247, 250);//B
+		play_note(196, 250);//G
+		
+		play_note(247, 250);//B
+		play_note(196, 250);//G
+		play_note(294, 250);//D
+		
+		play_note(330, 250);//E (high)
+		play_note(294, 250);//D (high)
+		play_note(330, 250);//E (high)
+		
+		play_note(175, 250); //F
+		play_note(196, 250);//G
+		play_note(220, 250);//A
+		
+		play_note(247, 250);//B
+		play_note(262, 250); //C//C
+		play_note(247, 250);//B
+		
+		play_note(330, 250);//E (high)
+		play_note(294, 250);//D (high)
+		play_note(330, 250);//E (high)
+		
+		play_note(175, 250);//F
+		play_note(196, 250);//G
+		play_note(220, 250);//A
+		
+		play_note(247, 250);//B
+		play_note(262, 250); //C
+		play_note(294, 250);//D
+		
+		play_note(330, 250);//E
+		play_note(294, 250);//D
+		play_note(330, 250);//E
+		
+		play_note(175, 250);//F
+		play_note(196, 250);//G
+		play_note(220, 250);//A
+		
+		play_note(247, 250);//B
+		play_note(262, 250);//C
+		play_note(247, 250);//B
+		
+		play_note(330, 250);//E
+		play_note(330, 250);//E
+		play_note(294, 250);//D
+		
+		play_note(175, 250);//F
+		play_note(330, 250);//E
+		play_note(196, 250);//G
+		
+		play_note(175, 250);//F
+		play_note(220, 250);//A
+		play_note(196, 250);//G
+		
+		play_note(247, 250);//B
+		play_note(220, 250);//A
+		play_note(262, 250);//C
+		
+		play_note(247, 250);//B
+		play_note(294, 250);//D
+		play_note(262, 250);//C
+		
+		play_note(330, 250);//E
+		play_note(349, 250);//F
+		play_note(294, 250);//D
+		play_note(330, 250);//E
+		
+		
+		
+		
+		
+			//play_note(131, 250); //C
+		TIMER0 -> CTL &= ~0x01;
+		
+		while(1) {};
+}
+
+/* Timer1 subtimer A interrupt service routine */
+void TIMER0A_Handler() {
+    if (TIMER0 -> MIS & 0x01){ // wait until the time out event occurs and interrupt triggered
+        GPIOD -> DATA ^= 0x01; // toggle motor
+
+	}
+    TIMER0 -> ICR = 0x01 ; /* Timer1A timeout flag bit clears*/
+}
+
+void configure_ports(void) {
+		//GPTM config
+		SYSCTL -> RCGCTIMER |= 0x01 ;// Enable clock for Timer 0
+		SYSCTL -> RCGCGPIO |= (1 << 3) ; // turn on bus clock for GPIOD
+
+    /* Setting of PF3 pin for M1PWM6 channel output pin */
+		GPIOD -> DIR |= (1 << 0) ; // PD0
+		GPIOD -> AFSEL &= ~(1 << 0) ; // Keep normal function
+		GPIOD -> DEN |= (1 << 0) ;
+		GPIOD -> AMSEL &= ~(1 << 0) ;
+    GPIOD -> PCTL &= ~0x0000000F ; // make PD0 regular digital function
+		GPIOD -> DATA &= ~0x01; // make PD0 low
+
+		TIMER0 -> CTL &= ~(1 << 0) ; /* disable timer0 output */
+		TIMER0 -> CFG = 0x00 ;
+		TIMER0 -> TAMR = 0x02 ;
+		TIMER0 -> TAILR = 18181 ; // 440 Hz
+		TIMER0 -> IMR |= 0x01 ; /*enables TimerA time-out  interrupt mask */
+		TIMER0 -> ICR = 0x01 ; /* TimerA timeout flag bit clears*/
+		NVIC   -> ISER[0] |= (1 << 19);
+
+		__enable_irq();
+    
+}
+
+void play_note(int frequency, int duration) {
+		int load_value;
+		load_value = (16000000/(2 * frequency)) - 1; // Convert to frequency in Hz
+		
+		TIMER0 -> CTL &= ~0x01 ; /* Enable TimerA module */
+		TIMER0 -> TAILR = load_value ;
+		TIMER0 -> ICR = 0x01 ;
+	
+		NVIC   -> ICPR[0] = (1 << 19);
+	
+		GPIOD  -> DATA &= ~0x01;
+		
+		TIMER0 -> CTL |= 0x01;
+	
+		Delay_ms(duration);
+	
+		TIMER0 -> CTL &= ~0x01;
+	
+		GPIOD -> DATA &= ~0x01;
+}
+
+void Delay_ms(int time_ms) {
+    int i, j;
+    for (i = 0; i < time_ms; i++)
+        for (j = 0; j < 1300; j++) {} /* excute NOP for 1ms */
+}
+
+//void Delay_ms(int time_ms) {
+//    int i, j;
+//    for (i = 0; i < time_ms; i++)
+//        for (j = 0; j < 3180; j++) {} /* excute NOP for 1ms */
+//}

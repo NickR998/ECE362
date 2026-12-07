@@ -5,6 +5,7 @@
 void play_note(int frequency, int duration);
 void configure_ports(void);
 void Delay_ms(int time_ms);
+
 #define C 131
 #define D 147
 #define E 165
@@ -24,7 +25,7 @@ void Delay_ms(int time_ms);
 int main(void) {
 //		const int total_notes = 6;
 	
-		//int frequencies[total_notes] = {175, 220, 247, 175, 220, 247};
+		//int frequencies[total_notes] = {F, A, B, F, A, B};
 		//int durations[total_notes] = {500, 500, 500, 500, 500, 500};
     //int length = sizeof(frequencies) / sizeof(frequencies[0]);
 
@@ -33,7 +34,7 @@ int main(void) {
    //     play_note(frequencies[i], durations[i]);
    // }
 		
-			play_note(F, 250); //F
+		play_note(F, 250); //F
 		play_note(A, 250); //A
 		play_note(B, 300); //B
 	  play_note(F, 250); //F
@@ -50,23 +51,23 @@ int main(void) {
 		play_note(highC, 250); //C (high)
 		play_note(B, 250); //B
 		play_note(G, 250); //G
-		play_note(highE, 250); //E (high)
+		play_note(E, 250); //E (high)--
 		
 		play_note(0, 30); //rest
 		
-		play_note(highD, 250); //D (high)
-		play_note(highE, 250); //E
+		play_note(D, 250); //D (high)
+		play_note(E, 250); //E
 		play_note(G, 250); //G
 		play_note(highE, 750); //E
 		play_note(F, 250); //F
 		play_note(A, 250); //A
-		play_note(B, 250); //B
+		play_note(B, 300); //B
 	  play_note(F, 250); //F
 		play_note(A, 250); //A
-		play_note(B, 250); //B
+		play_note(B, 300); //B
 	  play_note(F, 250); //F
 		play_note(A, 250); //A
-		play_note(B, 250); //B
+		play_note(B, 300); //B
 	  play_note(highE, 250); //E (high)
 		play_note(highD, 250); //D (high)
 		play_note(B, 250); //B
@@ -78,13 +79,15 @@ int main(void) {
 		play_note(B, 250);//B
 		play_note(G, 250);//G
 		
+		play_note(0, 30); //rest
+		
 		play_note(B, 250);//B
 		play_note(G, 250);//G
 		play_note(highD, 250);//D
 		
-		play_note(highE, 250);//E (high)
-		play_note(highD, 250);//D (high)
-		play_note(highE, 250);//E (high)
+		play_note(E, 250);//E (high)
+		play_note(D, 250);//D (high)
+		play_note(E, 250);//E (high)
 		
 		play_note(F, 250); //F
 		play_note(G, 250);//G
@@ -92,11 +95,13 @@ int main(void) {
 		
 		play_note(B, 250);//B
 		play_note(highC, 250); //C//C
-		play_note(B, 250);//B
+		play_note(B, 300);//B
 		
-		play_note(highE, 250);//E (high)
-		play_note(highD, 250);//D (high)
-		play_note(highE, 250);//E (high)
+		play_note(0, 30); //rest
+		
+		play_note(E, 250);//E (high)
+		play_note(D, 250);//D (high)
+		play_note(E, 250);//E (high)
 		
 		play_note(F, 250);//F
 		play_note(G, 250);//G
@@ -106,9 +111,11 @@ int main(void) {
 		play_note(highC, 250); //C
 		play_note(highD, 250);//D
 		
-		play_note(highE, 250);//E
-		play_note(highD, 250);//D
-		play_note(highE, 250);//E
+		play_note(highE, 300);//E
+		play_note(0, 30); //rest
+		
+		play_note(D, 250);//D
+		play_note(E, 250);//E
 		
 		play_note(F, 250);//F
 		play_note(G, 250);//G
@@ -116,14 +123,139 @@ int main(void) {
 		
 		play_note(B, 250);//B
 		play_note(highC, 250);//C
-		play_note(B, 250);//B
+		play_note(B, 300);//B
 		
-		play_note(highE, 250);//E
-		play_note(highE, 250);//E
-		play_note(highD, 250);//D
+		play_note(0, 30); //rest
+		
+		play_note(E, 250);//E
+		play_note(E, 250);//E
+		play_note(D, 250);//D
 		
 		play_note(F, 250);//F
+		play_note(E, 250);//E
+		play_note(G, 250);//G
+		
+		play_note(F, 250);//F
+		play_note(A, 250);//A
+		play_note(G, 250);//G
+		
+		play_note(B, 250);//B
+		play_note(A, 250);//A
+		play_note(highC, 250);//C
+		
+		play_note(B, 250);//B
+		play_note(highD, 250);//D
+		play_note(highC, 250);//C
+		
 		play_note(highE, 250);//E
+		play_note(highF, 250);//F
+		play_note(highD, 250);//D
+		play_note(highE, 250);//E
+		
+		//pasted
+		
+		play_note(0, 250); //rest
+		
+		
+		play_note(F, 250); //F
+		play_note(A, 250); //A
+		play_note(B, 300); //B
+	  play_note(F, 250); //F
+		play_note(A, 250); //A
+		play_note(B, 300); //B
+	  play_note(F, 250); //F
+		play_note(A, 250); //A
+		play_note(B, 300); //B
+		
+		
+	  play_note(highE, 250); //E (high)
+		play_note(highD, 300); //D (high)
+		play_note(B, 250); //B
+		play_note(highC, 250); //C (high)
+		play_note(B, 250); //B
+		play_note(G, 250); //G
+		play_note(E, 250); //E (high)--
+		
+		play_note(0, 30); //rest
+		
+		play_note(D, 250); //D (high)
+		play_note(E, 250); //E
+		play_note(G, 250); //G
+		play_note(highE, 750); //E
+		play_note(F, 250); //F
+		play_note(A, 250); //A
+		play_note(B, 300); //B
+	  play_note(F, 250); //F
+		play_note(A, 250); //A
+		play_note(B, 300); //B
+	  play_note(F, 250); //F
+		play_note(A, 250); //A
+		play_note(B, 300); //B
+	  play_note(highE, 250); //E (high)
+		play_note(highD, 250); //D (high)
+		play_note(B, 250); //B
+		play_note(highC, 250); //C (high)
+		
+		//--------------------------------------------------
+		
+		play_note(highE, 250);//E
+		play_note(B, 250);//B
+		play_note(G, 250);//G
+		
+		play_note(0, 30); //rest
+		
+		play_note(B, 250);//B
+		play_note(G, 250);//G
+		play_note(highD, 250);//D
+		
+		play_note(E, 250);//E (high)
+		play_note(D, 250);//D (high)
+		play_note(E, 250);//E (high)
+		
+		play_note(F, 250); //F
+		play_note(G, 250);//G
+		play_note(A, 250);//A
+		
+		play_note(B, 250);//B
+		play_note(highC, 250); //C//C
+		play_note(B, 300);//B
+		
+		play_note(0, 30); //rest
+		
+		play_note(E, 250);//E (high)
+		play_note(D, 250);//D (high)
+		play_note(E, 250);//E (high)
+		
+		play_note(F, 250);//F
+		play_note(G, 250);//G
+		play_note(A, 250);//A
+		
+		play_note(B, 250);//B
+		play_note(highC, 250); //C
+		play_note(highD, 250);//D
+		
+		play_note(highE, 300);//E
+		play_note(0, 30); //rest
+		
+		play_note(D, 250);//D
+		play_note(E, 250);//E
+		
+		play_note(F, 250);//F
+		play_note(G, 250);//G
+		play_note(A, 250);//A
+		
+		play_note(B, 250);//B
+		play_note(highC, 250);//C
+		play_note(B, 300);//B
+		
+		play_note(0, 30); //rest
+		
+		play_note(E, 250);//E
+		play_note(E, 250);//E
+		play_note(D, 250);//D
+		
+		play_note(F, 250);//F
+		play_note(E, 250);//E
 		play_note(G, 250);//G
 		
 		play_note(F, 250);//F
@@ -146,8 +278,7 @@ int main(void) {
 		
 		
 		
-		
-			//play_note(131, 250); //C
+			//play_note(C, 250); //C
 		TIMER0 -> CTL &= ~0x01;
 		
 		while(1) {};

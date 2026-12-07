@@ -1,5 +1,7 @@
 /* This is an audio-player program of TM4C123 Tiva C Launchpad */
-/* Generates notes using PWM at different frequencies */
+/* Plays a song using GPTM at different frequencies */
+// Saria's Song is the property of Koji Konda and Nintendo Corporation all credit goes original producer and owner of property
+// NOT OUR ORIGINAL WORK
 #include "TM4C123.h"   // Device header file for Tiva Series Microcontroller
 
 void play_note(int frequency, int duration);
@@ -303,7 +305,7 @@ void configure_ports(void) {
 		GPIOD -> AFSEL &= ~(1 << 0) ; // Keep normal function
 		GPIOD -> DEN |= (1 << 0) ;
 		GPIOD -> AMSEL &= ~(1 << 0) ;
-    GPIOD -> PCTL &= ~0x0000000F ; // make PD0 regular digital function
+    	GPIOD -> PCTL &= ~0x0000000F ; // make PD0 regular digital function
 		GPIOD -> DATA &= ~0x01; // make PD0 low
 
 		TIMER0 -> CTL &= ~(1 << 0) ; /* disable timer0 output */
@@ -345,8 +347,3 @@ void Delay_ms(int time_ms) {
         for (j = 0; j < 1300; j++) {} /* excute NOP for 1ms */
 }
 
-//void Delay_ms(int time_ms) {
-//    int i, j;
-//    for (i = 0; i < time_ms; i++)
-//        for (j = 0; j < 3180; j++) {} /* excute NOP for 1ms */
-//}

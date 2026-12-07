@@ -33,115 +33,115 @@ int main(void) {
    //     play_note(frequencies[i], durations[i]);
    // }
 		
-		play_note(175, 250); //F
-		play_note(220, 250); //A
-		play_note(247, 300); //B
-	  play_note(175, 250); //F
-		play_note(220, 250); //A
-		play_note(247, 300); //B
-	  play_note(175, 250); //F
-		play_note(220, 250); //A
-		play_note(247, 300); //B
+			play_note(F, 250); //F
+		play_note(A, 250); //A
+		play_note(B, 300); //B
+	  play_note(F, 250); //F
+		play_note(A, 250); //A
+		play_note(B, 300); //B
+	  play_note(F, 250); //F
+		play_note(A, 250); //A
+		play_note(B, 300); //B
 		
 		
-	  play_note(330, 250); //E (high)
-		play_note(294, 300); //D (high)
-		play_note(247, 250); //B
-		play_note(262, 250); //C (high)
-		play_note(247, 250); //B
-		play_note(196, 250); //G
-		play_note(330, 250); //E (high)
+	  play_note(highE, 250); //E (high)
+		play_note(highD, 300); //D (high)
+		play_note(B, 250); //B
+		play_note(highC, 250); //C (high)
+		play_note(B, 250); //B
+		play_note(G, 250); //G
+		play_note(highE, 250); //E (high)
 		
 		play_note(0, 30); //rest
 		
-		play_note(294, 250); //D (high)
-		play_note(330, 250); //E
-		play_note(196, 250); //G
-		play_note(330, 750); //E
-		play_note(175, 250); //F
-		play_note(220, 250); //A
-		play_note(247, 250); //B
-	  play_note(175, 250); //F
-		play_note(220, 250); //A
-		play_note(247, 250); //B
-	  play_note(175, 250); //F
-		play_note(220, 250); //A
-		play_note(247, 250); //B
-	  play_note(330, 250); //E (high)
-		play_note(294, 250); //D (high)
-		play_note(247, 250); //B
-		play_note(262, 250); //C (high)
+		play_note(highD, 250); //D (high)
+		play_note(highE, 250); //E
+		play_note(G, 250); //G
+		play_note(highE, 750); //E
+		play_note(F, 250); //F
+		play_note(A, 250); //A
+		play_note(B, 250); //B
+	  play_note(F, 250); //F
+		play_note(A, 250); //A
+		play_note(B, 250); //B
+	  play_note(F, 250); //F
+		play_note(A, 250); //A
+		play_note(B, 250); //B
+	  play_note(highE, 250); //E (high)
+		play_note(highD, 250); //D (high)
+		play_note(B, 250); //B
+		play_note(highC, 250); //C (high)
 		
 		//--------------------------------------------------
 		
-		play_note(330, 250);//E
-		play_note(247, 250);//B
-		play_note(196, 250);//G
+		play_note(highE, 250);//E
+		play_note(B, 250);//B
+		play_note(G, 250);//G
 		
-		play_note(247, 250);//B
-		play_note(196, 250);//G
-		play_note(294, 250);//D
+		play_note(B, 250);//B
+		play_note(G, 250);//G
+		play_note(highD, 250);//D
 		
-		play_note(330, 250);//E (high)
-		play_note(294, 250);//D (high)
-		play_note(330, 250);//E (high)
+		play_note(highE, 250);//E (high)
+		play_note(highD, 250);//D (high)
+		play_note(highE, 250);//E (high)
 		
-		play_note(175, 250); //F
-		play_note(196, 250);//G
-		play_note(220, 250);//A
+		play_note(F, 250); //F
+		play_note(G, 250);//G
+		play_note(A, 250);//A
 		
-		play_note(247, 250);//B
-		play_note(262, 250); //C//C
-		play_note(247, 250);//B
+		play_note(B, 250);//B
+		play_note(highC, 250); //C//C
+		play_note(B, 250);//B
 		
-		play_note(330, 250);//E (high)
-		play_note(294, 250);//D (high)
-		play_note(330, 250);//E (high)
+		play_note(highE, 250);//E (high)
+		play_note(highD, 250);//D (high)
+		play_note(highE, 250);//E (high)
 		
-		play_note(175, 250);//F
-		play_note(196, 250);//G
-		play_note(220, 250);//A
+		play_note(F, 250);//F
+		play_note(G, 250);//G
+		play_note(A, 250);//A
 		
-		play_note(247, 250);//B
-		play_note(262, 250); //C
-		play_note(294, 250);//D
+		play_note(B, 250);//B
+		play_note(highC, 250); //C
+		play_note(highD, 250);//D
 		
-		play_note(330, 250);//E
-		play_note(294, 250);//D
-		play_note(330, 250);//E
+		play_note(highE, 250);//E
+		play_note(highD, 250);//D
+		play_note(highE, 250);//E
 		
-		play_note(175, 250);//F
-		play_note(196, 250);//G
-		play_note(220, 250);//A
+		play_note(F, 250);//F
+		play_note(G, 250);//G
+		play_note(A, 250);//A
 		
-		play_note(247, 250);//B
-		play_note(262, 250);//C
-		play_note(247, 250);//B
+		play_note(B, 250);//B
+		play_note(highC, 250);//C
+		play_note(B, 250);//B
 		
-		play_note(330, 250);//E
-		play_note(330, 250);//E
-		play_note(294, 250);//D
+		play_note(highE, 250);//E
+		play_note(highE, 250);//E
+		play_note(highD, 250);//D
 		
-		play_note(175, 250);//F
-		play_note(330, 250);//E
-		play_note(196, 250);//G
+		play_note(F, 250);//F
+		play_note(highE, 250);//E
+		play_note(G, 250);//G
 		
-		play_note(175, 250);//F
-		play_note(220, 250);//A
-		play_note(196, 250);//G
+		play_note(F, 250);//F
+		play_note(A, 250);//A
+		play_note(G, 250);//G
 		
-		play_note(247, 250);//B
-		play_note(220, 250);//A
-		play_note(262, 250);//C
+		play_note(B, 250);//B
+		play_note(A, 250);//A
+		play_note(highC, 250);//C
 		
-		play_note(247, 250);//B
-		play_note(294, 250);//D
-		play_note(262, 250);//C
+		play_note(B, 250);//B
+		play_note(highD, 250);//D
+		play_note(highC, 250);//C
 		
-		play_note(330, 250);//E
-		play_note(349, 250);//F
-		play_note(294, 250);//D
-		play_note(330, 250);//E
+		play_note(highE, 250);//E
+		play_note(highF, 250);//F
+		play_note(highD, 250);//D
+		play_note(highE, 250);//E
 		
 		
 		

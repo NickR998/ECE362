@@ -2,12 +2,15 @@
 /* Plays a song using GPTM at different frequencies */
 // Saria's Song is the property of Koji Konda and Nintendo Corporation all credit goes original producer and owner of property
 // NOT OUR ORIGINAL WORK
+
 #include "TM4C123.h"   // Device header file for Tiva Series Microcontroller
 
 void play_note(int frequency, int duration);
 void configure_ports(void);
 void Delay_ms(int time_ms);
 
+// Frequencies for lower octave
+#define rest 0
 #define C 131
 #define D 147
 #define E 165
@@ -16,6 +19,7 @@ void Delay_ms(int time_ms);
 #define A 220
 #define B 247
 
+// Frequencies for higher octave
 #define highC 262
 #define highD 294
 #define highE 330
@@ -25,320 +29,304 @@ void Delay_ms(int time_ms);
 #define highB 494
 
 int main(void) {
-//		const int total_notes = 6;
-	
-		//int frequencies[total_notes] = {F, A, B, F, A, B};
-		//int durations[total_notes] = {500, 500, 500, 500, 500, 500};
-    //int length = sizeof(frequencies) / sizeof(frequencies[0]);
+
 
 		configure_ports();
-   // for (int i = 0; i < length; i++) {
-   //     play_note(frequencies[i], durations[i]);
-   // }
 		
-		play_note(F, 250); //F
-		play_note(A, 250); //A
-		play_note(B, 300); //B
-	  play_note(F, 250); //F
-		play_note(A, 250); //A
-		play_note(B, 300); //B
-	  play_note(F, 250); //F
-		play_note(A, 250); //A
-		play_note(B, 300); //B
+		// Play each note with frequency and duration as arguments
+		play_note(F, 250); 
+		play_note(A, 250); 
+		play_note(B, 300); 
+	  	play_note(F, 250); 
+		play_note(A, 250); 
+		play_note(B, 300); 
+	 	play_note(F, 250); 
+		play_note(A, 250); 
+		play_note(B, 300); 
 		
 		
-	  play_note(highE, 250); //E (high)
-		play_note(highD, 300); //D (high)
-		play_note(B, 250); //B
-		play_note(highC, 250); //C (high)
-		play_note(B, 250); //B
-		play_note(G, 250); //G
-		play_note(E, 250); //E (high)--
+	  	play_note(highE, 250); 
+		play_note(highD, 300); 
+		play_note(B, 250); 
+		play_note(highC, 250); 
+		play_note(B, 250); 
+		play_note(G, 250); 
+		play_note(E, 250); 
 		
-		play_note(0, 30); //rest
+		play_note(rest, 30); 
 		
-		play_note(D, 250); //D (high)
-		play_note(E, 250); //E
-		play_note(G, 250); //G
-		play_note(highE, 750); //E
-		play_note(F, 250); //F
-		play_note(A, 250); //A
-		play_note(B, 300); //B
-	  play_note(F, 250); //F
-		play_note(A, 250); //A
-		play_note(B, 300); //B
-	  play_note(F, 250); //F
-		play_note(A, 250); //A
-		play_note(B, 300); //B
-	  play_note(highE, 250); //E (high)
-		play_note(highD, 250); //D (high)
-		play_note(B, 250); //B
-		play_note(highC, 250); //C (high)
+		play_note(D, 250); 
+		play_note(E, 250); 
+		play_note(G, 250); 
+		play_note(highE, 750); 
+		play_note(F, 250); 
+		play_note(A, 250); 
+		play_note(B, 300); 
+	  	play_note(F, 250); 
+		play_note(A, 250); 
+		play_note(B, 300); 
+	  	play_note(F, 250); 
+		play_note(A, 250); 
+		play_note(B, 300); 
+	  	play_note(highE, 250); 
+		play_note(highD, 250); 
+		play_note(B, 250); 
+		play_note(highC, 250); 
+
+		play_note(highE, 250);
+		play_note(B, 250);
+		play_note(G, 250);
 		
-		//--------------------------------------------------
+		play_note(rest, 30); 
 		
-		play_note(highE, 250);//E
-		play_note(B, 250);//B
-		play_note(G, 250);//G
+		play_note(B, 250);
+		play_note(G, 250);
+		play_note(highD, 250);
 		
-		play_note(0, 30); //rest
+		play_note(E, 250);
+		play_note(D, 250);
+		play_note(E, 250);
 		
-		play_note(B, 250);//B
-		play_note(G, 250);//G
-		play_note(highD, 250);//D
+		play_note(F, 250); 
+		play_note(G, 250);
+		play_note(A, 250);
 		
-		play_note(E, 250);//E (high)
-		play_note(D, 250);//D (high)
-		play_note(E, 250);//E (high)
+		play_note(B, 250);
+		play_note(highC, 250);
+		play_note(B, 300);
 		
-		play_note(F, 250); //F
-		play_note(G, 250);//G
-		play_note(A, 250);//A
+		play_note(rest, 30); 
 		
-		play_note(B, 250);//B
-		play_note(highC, 250); //C//C
-		play_note(B, 300);//B
+		play_note(E, 250);
+		play_note(D, 250);
+		play_note(E, 250);
 		
-		play_note(0, 30); //rest
+		play_note(F, 250);
+		play_note(G, 250);
+		play_note(A, 250);
 		
-		play_note(E, 250);//E (high)
-		play_note(D, 250);//D (high)
-		play_note(E, 250);//E (high)
+		play_note(B, 250);
+		play_note(highC, 250); 
+		play_note(highD, 250);
 		
-		play_note(F, 250);//F
-		play_note(G, 250);//G
-		play_note(A, 250);//A
+		play_note(highE, 300);
+		play_note(rest, 30); 
 		
-		play_note(B, 250);//B
-		play_note(highC, 250); //C
-		play_note(highD, 250);//D
+		play_note(D, 250);
+		play_note(E, 250);
 		
-		play_note(highE, 300);//E
-		play_note(0, 30); //rest
+		play_note(F, 250);
+		play_note(G, 250);
+		play_note(A, 250);
 		
-		play_note(D, 250);//D
-		play_note(E, 250);//E
+		play_note(B, 250);
+		play_note(highC, 250);
+		play_note(B, 300);
 		
-		play_note(F, 250);//F
-		play_note(G, 250);//G
-		play_note(A, 250);//A
+		play_note(rest, 30);
 		
-		play_note(B, 250);//B
-		play_note(highC, 250);//C
-		play_note(B, 300);//B
+		play_note(E, 250);
+		play_note(E, 250);
+		play_note(D, 250);
 		
-		play_note(0, 30); //rest
+		play_note(F, 250);
+		play_note(E, 250);
+		play_note(G, 250);
 		
-		play_note(E, 250);//E
-		play_note(E, 250);//E
-		play_note(D, 250);//D
+		play_note(F, 250);
+		play_note(A, 250);
+		play_note(G, 250);
 		
-		play_note(F, 250);//F
-		play_note(E, 250);//E
-		play_note(G, 250);//G
+		play_note(B, 250);
+		play_note(A, 250);
+		play_note(highC, 250);
 		
-		play_note(F, 250);//F
-		play_note(A, 250);//A
-		play_note(G, 250);//G
+		play_note(B, 250);
+		play_note(highD, 250);
+		play_note(highC, 250);
 		
-		play_note(B, 250);//B
-		play_note(A, 250);//A
-		play_note(highC, 250);//C
+		play_note(highE, 250);
+		play_note(highF, 250);
+		play_note(highD, 250);
+		play_note(highE, 250);
 		
-		play_note(B, 250);//B
-		play_note(highD, 250);//D
-		play_note(highC, 250);//C
+		play_note(rest, 250); 
 		
-		play_note(highE, 250);//E
-		play_note(highF, 250);//F
-		play_note(highD, 250);//D
-		play_note(highE, 250);//E
-		
-		//pasted
-		
-		play_note(0, 250); //rest
-		
-		
-		play_note(F, 250); //F
-		play_note(A, 250); //A
-		play_note(B, 300); //B
-	  play_note(F, 250); //F
-		play_note(A, 250); //A
-		play_note(B, 300); //B
-	  play_note(F, 250); //F
-		play_note(A, 250); //A
-		play_note(B, 300); //B
+		play_note(F, 250); 
+		play_note(A, 250); 
+		play_note(B, 300); 
+	  	play_note(F, 250); 
+		play_note(A, 250); 
+		play_note(B, 300); 
+	  	play_note(F, 250); 
+		play_note(A, 250); 
+		play_note(B, 300); 
 		
 		
-	  play_note(highE, 250); //E (high)
-		play_note(highD, 300); //D (high)
-		play_note(B, 250); //B
-		play_note(highC, 250); //C (high)
-		play_note(B, 250); //B
-		play_note(G, 250); //G
-		play_note(E, 250); //E (high)--
+	  	play_note(highE, 250); 
+		play_note(highD, 300); 
+		play_note(B, 250); 
+		play_note(highC, 250);
+		play_note(B, 250); 
+		play_note(G, 250); 
+		play_note(E, 250); 
 		
-		play_note(0, 30); //rest
+		play_note(rest, 30); 
 		
-		play_note(D, 250); //D (high)
-		play_note(E, 250); //E
-		play_note(G, 250); //G
-		play_note(highE, 750); //E
-		play_note(F, 250); //F
-		play_note(A, 250); //A
-		play_note(B, 300); //B
-	  play_note(F, 250); //F
-		play_note(A, 250); //A
-		play_note(B, 300); //B
-	  play_note(F, 250); //F
-		play_note(A, 250); //A
-		play_note(B, 300); //B
-	  play_note(highE, 250); //E (high)
-		play_note(highD, 250); //D (high)
-		play_note(B, 250); //B
-		play_note(highC, 250); //C (high)
+		play_note(D, 250); 
+		play_note(E, 250); 
+		play_note(G, 250); 
+		play_note(highE, 750); 
+		play_note(F, 250); 
+		play_note(A, 250); 
+		play_note(B, 300); 
+	  	play_note(F, 250); 
+		play_note(A, 250); 
+		play_note(B, 300); 
+	  	play_note(F, 250); 
+		play_note(A, 250); 
+		play_note(B, 300); 
+	  	play_note(highE, 250); 
+		play_note(highD, 250); 
+		play_note(B, 250); 
+		play_note(highC, 250); 
 		
-		//--------------------------------------------------
+		play_note(highE, 250);
+		play_note(B, 250);
+		play_note(G, 250);
 		
-		play_note(highE, 250);//E
-		play_note(B, 250);//B
-		play_note(G, 250);//G
+		play_note(rest, 30);
 		
-		play_note(0, 30); //rest
+		play_note(B, 250);
+		play_note(G, 250);
+		play_note(highD, 250);
 		
-		play_note(B, 250);//B
-		play_note(G, 250);//G
-		play_note(highD, 250);//D
+		play_note(E, 250);
+		play_note(D, 250);
+		play_note(E, 250);
 		
-		play_note(E, 250);//E (high)
-		play_note(D, 250);//D (high)
-		play_note(E, 250);//E (high)
+		play_note(F, 250); 
+		play_note(G, 250);
+		play_note(A, 250);
 		
-		play_note(F, 250); //F
-		play_note(G, 250);//G
-		play_note(A, 250);//A
+		play_note(B, 250);
+		play_note(highC, 250);
+		play_note(B, 300);
 		
-		play_note(B, 250);//B
-		play_note(highC, 250); //C//C
-		play_note(B, 300);//B
+		play_note(rest, 30); 
 		
-		play_note(0, 30); //rest
+		play_note(E, 250);
+		play_note(D, 250);
+		play_note(E, 250);
 		
-		play_note(E, 250);//E (high)
-		play_note(D, 250);//D (high)
-		play_note(E, 250);//E (high)
+		play_note(F, 250);
+		play_note(G, 250);
+		play_note(A, 250);
 		
-		play_note(F, 250);//F
-		play_note(G, 250);//G
-		play_note(A, 250);//A
+		play_note(B, 250);
+		play_note(highC, 250); 
+		play_note(highD, 250);
 		
-		play_note(B, 250);//B
-		play_note(highC, 250); //C
-		play_note(highD, 250);//D
+		play_note(highE, 300);
+		play_note(rest, 30); 
 		
-		play_note(highE, 300);//E
-		play_note(0, 30); //rest
+		play_note(D, 250);
+		play_note(E, 250);
 		
-		play_note(D, 250);//D
-		play_note(E, 250);//E
+		play_note(F, 250);
+		play_note(G, 250);
+		play_note(A, 250);
 		
-		play_note(F, 250);//F
-		play_note(G, 250);//G
-		play_note(A, 250);//A
+		play_note(B, 250);
+		play_note(highC, 250);
+		play_note(B, 300);
 		
-		play_note(B, 250);//B
-		play_note(highC, 250);//C
-		play_note(B, 300);//B
+		play_note(rest, 30);
 		
-		play_note(0, 30); //rest
+		play_note(E, 250);
+		play_note(E, 250);
+		play_note(D, 250);
 		
-		play_note(E, 250);//E
-		play_note(E, 250);//E
-		play_note(D, 250);//D
+		play_note(F, 250);
+		play_note(E, 250);
+		play_note(G, 250);
 		
-		play_note(F, 250);//F
-		play_note(E, 250);//E
-		play_note(G, 250);//G
+		play_note(F, 250);
+		play_note(A, 250);
+		play_note(G, 250);
 		
-		play_note(F, 250);//F
-		play_note(A, 250);//A
-		play_note(G, 250);//G
+		play_note(B, 250);
+		play_note(A, 250);
+		play_note(highC, 250);
 		
-		play_note(B, 250);//B
-		play_note(A, 250);//A
-		play_note(highC, 250);//C
+		play_note(B, 250);
+		play_note(highD, 250);
+		play_note(highC, 250);
 		
-		play_note(B, 250);//B
-		play_note(highD, 250);//D
-		play_note(highC, 250);//C
+		play_note(highE, 250);
+		play_note(highF, 250);
+		play_note(highD, 250);
+		play_note(highE, 250);
 		
-		play_note(highE, 250);//E
-		play_note(highF, 250);//F
-		play_note(highD, 250);//D
-		play_note(highE, 250);//E
-		
-		
-		
-		
-			//play_note(C, 250); //C
 		TIMER0 -> CTL &= ~0x01;
 		
 		while(1) {};
 }
 
-/* Timer1 subtimer A interrupt service routine */
+/* Timer0 subtimer A interrupt service routine */
 void TIMER0A_Handler() {
     if (TIMER0 -> MIS & 0x01){ // wait until the time out event occurs and interrupt triggered
         GPIOD -> DATA ^= 0x01; // toggle motor
 
 	}
-    TIMER0 -> ICR = 0x01 ; /* Timer1A timeout flag bit clears*/
+    TIMER0 -> ICR = 0x01 ; /* Timer0A timeout flag bit clears*/
 }
 
 void configure_ports(void) {
-		//GPTM config
-		SYSCTL -> RCGCTIMER |= 0x01 ;// Enable clock for Timer 0
-		SYSCTL -> RCGCGPIO |= (1 << 3) ; // turn on bus clock for GPIOD
+		// GPTM config
+		SYSCTL -> RCGCTIMER |= 0x01 ;     // Enable clock for Timer 0
+		SYSCTL -> RCGCGPIO  |= (1 << 3) ; // turn on bus clock for GPIOD
 
-    /* Setting of PF3 pin for M1PWM6 channel output pin */
-		GPIOD -> DIR |= (1 << 0) ; // PD0
-		GPIOD -> AFSEL &= ~(1 << 0) ; // Keep normal function
-		GPIOD -> DEN |= (1 << 0) ;
-		GPIOD -> AMSEL &= ~(1 << 0) ;
+        // Setting of PD0 pin for M1PWM6 channel output pin
+		GPIOD -> DIR |= (1 << 0) ; 	   // Set PD0 as output
+		GPIOD -> AFSEL &= ~(1 << 0) ;  // Keep normal function
+		GPIOD -> DEN |= (1 << 0) ;     // Enable digital function
+		GPIOD -> AMSEL &= ~(1 << 0) ;  // Disable analog function
     	GPIOD -> PCTL &= ~0x0000000F ; // make PD0 regular digital function
-		GPIOD -> DATA &= ~0x01; // make PD0 low
+		GPIOD -> DATA &= ~0x01 ;       // set PD0 low
 
-		TIMER0 -> CTL &= ~(1 << 0) ; /* disable timer0 output */
-		TIMER0 -> CFG = 0x00 ;
-		TIMER0 -> TAMR = 0x02 ;
-		TIMER0 -> TAILR = 18181 ; // 440 Hz
-		TIMER0 -> IMR |= 0x01 ; /*enables TimerA time-out  interrupt mask */
-		TIMER0 -> ICR = 0x01 ; /* TimerA timeout flag bit clears*/
-		NVIC   -> ISER[0] |= (1 << 19);
+		// Configure Timer0A for down counting
+		TIMER0 -> CTL &= ~(1 << 0) ; // disable timer0 output during config
+		TIMER0 -> CFG = 0x00 ; 		 // Set timer to 32 bits
+		TIMER0 -> TAMR = 0x02 ;		 // Set timer to periodic mode
+		TIMER0 -> TAILR = 18181 ;    // Load value for 440 Hz
+		TIMER0 -> IMR |= 0x01 ;      // enables TimerA time-out  interrupt mask
+		TIMER0 -> ICR = 0x01 ;       // TimerA timeout flag bit clears
+		NVIC   -> ISER[0] |= (1 << 19) ; // Enable interrupt for Timer0A
 
-		__enable_irq();
+		__enable_irq(); // Enable all interrupts
     
 }
 
 void play_note(int frequency, int duration) {
 		int load_value;
-		load_value = (16000000/(2 * frequency)) - 1; // Convert to frequency in Hz
+		load_value = (16000000/(2 * frequency)) - 1; // Convert frequency to load value
 		
-		TIMER0 -> CTL &= ~0x01 ; /* Enable TimerA module */
-		TIMER0 -> TAILR = load_value ;
-		TIMER0 -> ICR = 0x01 ;
+		TIMER0 -> CTL &= ~0x01 ; // Disable Timer0A for config
+		TIMER0 -> TAILR = load_value ; // Set load value for note being played
+		TIMER0 -> ICR = 0x01 ; // Clear timeout flag
 	
-		NVIC   -> ICPR[0] = (1 << 19);
+		NVIC   -> ICPR[0] = (1 << 19); // Clear interrupt
 	
-		GPIOD  -> DATA &= ~0x01;
+		GPIOD  -> DATA &= ~0x01; // Make sure output is low before note plays
 		
-		TIMER0 -> CTL |= 0x01;
+		TIMER0 -> CTL |= 0x01;   // Enables Timer0A's interrupts to start counting
 	
-		Delay_ms(duration);
+		Delay_ms(duration);		 // Play note for specified duration
 	
-		TIMER0 -> CTL &= ~0x01;
+		TIMER0 -> CTL &= ~0x01;  // Disable Timer0A after note is played
 	
-		GPIOD -> DATA &= ~0x01;
+		GPIOD -> DATA &= ~0x01;  // Set output to low again after note is done playing
 }
 
 void Delay_ms(int time_ms) {
